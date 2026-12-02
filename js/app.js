@@ -1,5 +1,5 @@
-// ClinicCare - ES6+ Logic (Validation, LocalStorage, Custom Modal, Search, Status Update, Sort)
-const STORAGE_KEY = "clinicCare_appointments";
+// Phòng khám An Tâm - ES6+ Logic (Validation, LocalStorage, Custom Modal, Search, Status Update, Sort)
+const STORAGE_KEY = "Phòng khám An Tâm_appointments";
 
 // Khởi tạo dữ liệu mẫu nếu LocalStorage chưa có dữ liệu
 function getAppointments() {
