@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập T8 - Tạo bảng cửu chương</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        .wrap { text-align: center; padding: 50px 20px; }
+        #table-output { white-space: pre-line; font-size: 20px; line-height: 1.8; margin: 20px auto; padding: 20px; width: 220px; border: 2px solid #4f46e5; border-radius: 8px; background-color: #f8fafc; }
+    </style>
+</head>
+<body>
+    <div style="background:#0f172a;color:#fff;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:14px;">
+    <a href="../bt38.html" style="color:#38bdf8;text-decoration:none;font-weight:bold;">← Quay lại trang chủ Bài tập 38</a>
+    <span>Lâm Thành Đạt — MSSV: 241A010561</span>
+</div>
+    <div class="wrap">
+        <h1>Bài tập T8: Bảng cửu chương số 7</h1>
+        <div id="table-output"></div>
+    </div>
+    <script>
+        function generateMultiplicationTable(n) {
+            let output = "";
+            for (let i = 1; i <= 10; i++) output += `${n} x ${i} = ${n * i}\n`;
+            document.getElementById("table-output").textContent = output;
+        }
+        generateMultiplicationTable(7);
+    </script>
+</body>
+</html>

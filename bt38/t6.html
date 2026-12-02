@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập T6 - Kiểm tra số chẵn/lẻ</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        .wrap { text-align: center; padding: 60px 20px; }
+        input { padding: 10px; font-size: 16px; width: 200px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+        #result { margin-top: 20px; font-size: 24px; font-weight: bold; color: #2563eb; }
+    </style>
+</head>
+<body>
+    <div style="background:#0f172a;color:#fff;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:14px;">
+    <a href="../bt38.html" style="color:#38bdf8;text-decoration:none;font-weight:bold;">← Quay lại trang chủ Bài tập 38</a>
+    <span>Lâm Thành Đạt — MSSV: 241A010561</span>
+</div>
+    <div class="wrap">
+        <h1>Bài tập T6: Kiểm tra số chẵn/lẻ</h1>
+        <input type="number" id="number-input" placeholder="Nhập một số nguyên...">
+        <button onclick="checkEvenOdd()">Kiểm tra</button>
+        <p id="result"></p>
+    </div>
+    <script>
+        function checkEvenOdd() {
+            const val = document.getElementById("number-input").value;
+            if (val === "") {
+                document.getElementById("result").textContent = "Vui lòng nhập một số!";
+                return;
+            }
+            const num = parseInt(val);
+            document.getElementById("result").textContent = (num % 2 === 0) ? "Số chẵn" : "Số lẻ";
+        }
+    </script>
+</body>
+</html>

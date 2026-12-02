@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 38 - Trang Chủ Tổng Hợp Thực Hành (T4-T8 &amp; K4-K8)</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .menu-section { margin-bottom: 32px; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+        .ex-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 3px 12px rgba(15,23,42,0.06); display: flex; flex-direction: column; transition: transform 0.2s; }
+        .ex-card:hover { transform: translateY(-3px); }
+        .ex-thumb { width: 100%; height: 145px; object-fit: cover; border-bottom: 1px solid var(--border); background: #f8fafc; }
+        .ex-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .ex-tag { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+        .tag-t { background: #dbeafe; color: #1d4ed8; }
+        .tag-k { background: #ede9fe; color: #6d28d9; }
+        .ex-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+        .ex-link { display: inline-block; text-align: center; padding: 9px 14px; border-radius: 8px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .ex-link:hover { background: var(--primary-dark); }
+        .quick-menu { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .quick-menu a { padding: 7px 14px; border-radius: 8px; background: #f1f5f9; color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.9rem; border: 1px solid var(--border); }
+        .quick-menu a:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">+</span>
+                <span>ClinicCare</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">← Về trang chính ClinicCare</a>
+                <a href="bt37.html" class="nav-link ext">Bài tập 37</a>
+                <a href="bt38.html" class="nav-btn active">Bài tập 38</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <h1>Trang Chủ Bài Tập 38 — Thực Hành Tổng Hợp</h1>
+                <p>Danh sách liên kết trực tiếp đến kết quả các bài thực hành mức Trung bình (T4 – T8) và mức Khó (K4 – K8).</p>
+            </div>
+            <div class="student-badge">
+                <div><strong>Họ và tên:</strong> Lâm Thành Đạt</div>
+                <div><strong>Mã số sinh viên:</strong> 241A010561</div>
+                <div><strong>Trường:</strong> Đại học Văn Hiến (VHU)</div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="card menu-section">
+            <div class="section-header">
+                <h2>Menu điều hướng nhanh Bài tập 38</h2>
+                <p>Chọn nhanh từng bài tập để mở trang kết quả chạy thực tế:</p>
+            </div>
+            <div class="quick-menu">
+                <a href="bt38/t4.html">T4: Dark Mode</a>
+                <a href="bt38/t5.html">T5: Đếm ngược</a>
+                <a href="bt38/t6.html">T6: Chẵn/Lẻ</a>
+                <a href="bt38/t7.html">T7: Tổng mảng</a>
+                <a href="bt38/t8.html">T8: Bảng cửu chương</a>
+                <a href="bt38/k4.html">K4: Phân trang</a>
+                <a href="bt38/k5.html">K5: Kéo thả</a>
+                <a href="bt38/k6.html">K6: Sự kiện bàn phím</a>
+                <a href="bt38/k7.html">K7: Parallax</a>
+                <a href="bt38/k8.html">K8: Tính BMI</a>
+            </div>
+        </div>
+
+        <section class="menu-section">
+            <h2 style="color: var(--primary-dark);">Phần 1: Các bài tập Trung Bình (T4 – T8)</h2>
+            <div class="menu-grid">
+                <div class="ex-card">
+                    <img src="images/t4.jpg" alt="Kết quả T4" class="ex-thumb">
+                    <div class="ex-body">
+                        <div><span class="ex-tag tag-t">T4</span><div class="ex-title">Chuyển đổi Dark Mode</div></div>
+                        <a href="bt38/t4.html" class="ex-link">Mở kết quả T4 →</a>
+                    </div>
+                </div>
+                <div class="ex-card">
+                    <img src="images/t5.jpg" alt="Kết quả T5" class="ex-thumb">
+                    <div class="ex-body">
+                        <div><span class="ex-tag tag-t">T5</span><div class="ex-title">Đồng hồ đếm ngược</div></div>
+                        <a href="bt38/t5.html" class="ex-link">Mở kết quả T5 →</a>
+                    </div>
+                </div>
+                <div class="ex-card">
+                    <img src="images/t6.jpg" alt="Kết quả T6" class="ex-thumb">
+                    <div class="ex-body">
+                        <div><span class="ex-tag tag-t">T6</span><div class="ex-title">Kiểm tra số chẵn/lẻ</div></div>
+                        <a href="bt38/t6.html" class="ex-link">Mở kết quả T6 →</a>
+                    </div>
+                </div>
+                <div class="ex-card">
+                    <img src="images/t7.jpg" alt="Kết quả T7" class="ex-thumb">
+                    <div class="ex-body">
+                        <div><span class="ex-tag tag-t">T7</span><div class="ex-title">Tính tổng mảng</div></div>
+                        <a href="bt38/t7.html" class="ex-link">Mở kết quả T7 →</a>
+                    </div>
+                </div>
+                <div class="ex-card">
+                    <img src="images/t8.jpg" alt="Kết quả T8" class="ex-thumb">
+                    <div class="ex-body">
+                        <div><span class="ex-tag tag-t">T8</span><div class="ex-title">Tạo bảng cửu chương</div></div>
+                        <a href="bt38/t8.html" class="ex-link">Mở kết quả T8 →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2 style="color: #5b21b6;">Phần 2: Các bài tập Khó (K4 – K8)</h2>
+            <div class="menu-grid">
+                <div class="ex-card">
+                    <img src="images/k4.jpg" alt="Kết quả K4" class="ex-thumb">
+                    <div class="ex-body">
+                        <div><span class="ex-tag tag-k">K4</span><div class="ex-title">Phân Trang Danh Sách</div></div>
+                        <a href="bt38/k4.html" class="ex-link">Mở kết quả K4 →</a>
+                    </div>
+                </div>
+                <div class="ex-card">
+                    <img src="images/k5.jpg" alt="Kết quả K5" class="ex-thumb">
+                    <div class="ex-body">
+                        <div><span class="ex-tag tag-k">K5</span><div class="ex-title">Kéo Thả (Drag and Drop)</div></div>
+                        <a href="bt38/k5.html" class="ex-link">Mở kết quả K5 →</a>
+                    </div>
+                </div>
+                <div class="ex-card">
+                    <div class="ex-thumb" style="display:flex;align-items:center;justify-content:center;background:#ecfdf5;color:#047857;font-weight:700;">K6 — Sự Kiện Bàn Phím (↑ / ↓)</div>
+                    <div class="ex-body">
+                        <div><span class="ex-tag tag-k">K6</span><div class="ex-title">Xử Lý Sự Kiện Bàn Phím</div></div>
+                        <a href="bt38/k6.html" class="ex-link">Mở kết quả K6 →</a>
+                    </div>
+                </div>
+                <div class="ex-card">
+                    <img src="images/k7.jpg" alt="Kết quả K7" class="ex-thumb">
+                    <div class="ex-body">
+                        <div><span class="ex-tag tag-k">K7</span><div class="ex-title">Hiệu Ứng Parallax Scrolling</div></div>
+                        <a href="bt38/k7.html" class="ex-link">Mở kết quả K7 →</a>
+                    </div>
+                </div>
+                <div class="ex-card">
+                    <img src="images/k8.jpg" alt="Kết quả K8" class="ex-thumb">
+                    <div class="ex-body">
+                        <div><span class="ex-tag tag-k">K8</span><div class="ex-title">Tính Chỉ Số BMI và Phân Loại</div></div>
+                        <a href="bt38/k8.html" class="ex-link">Mở kết quả K8 →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Bài tập 38 — Sinh viên: <strong>Lâm Thành Đạt</strong> | MSSV: <strong>241A010561</strong></p>
+    </footer>
+</body>
+</html>

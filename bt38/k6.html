@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập K6 - Xử Lý Sự Kiện Bàn Phím</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; text-align: center; }
+        .wrap { padding: 30px; }
+        #moving-box { width: 100px; height: 100px; background-color: #10b981; color: white; display: flex; align-items: center; justify-content: center; margin: 100px auto 0; border-radius: 8px; font-weight: bold; transition: transform 0.05s linear; }
+    </style>
+</head>
+<body>
+    <div style="background:#0f172a;color:#fff;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:14px;">
+    <a href="../bt38.html" style="color:#38bdf8;text-decoration:none;font-weight:bold;">← Quay lại trang chủ Bài tập 38</a>
+    <span>Lâm Thành Đạt — MSSV: 241A010561</span>
+</div>
+    <div class="wrap">
+        <h2>Bài tập K6: Xử Lý Sự Kiện Bàn Phím</h2>
+        <p>Bấm phím <strong>Mũi tên LÊN (↑)</strong> hoặc <strong>Mũi tên XUỐNG (↓)</strong> để di chuyển khối.</p>
+        <div id="moving-box">Di chuyển</div>
+    </div>
+    <script>
+        let y = 0;
+        window.addEventListener("keydown", function(e) {
+            const box = document.getElementById("moving-box");
+            if (e.key === "ArrowUp") { e.preventDefault(); y -= 10; }
+            else if (e.key === "ArrowDown") { e.preventDefault(); y += 10; }
+            box.style.transform = "translateY(" + y + "px)";
+        });
+    </script>
+</body>
+</html>

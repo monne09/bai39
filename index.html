@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinicCare - Hệ thống Quản lý Đặt lịch Khám bệnh &amp; Tra cứu</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Thanh điều hướng -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">+</span>
+                <span>ClinicCare</span>
+            </a>
+            <nav class="nav-links">
+                <button class="nav-btn active" id="tab-client" data-target="client-portal">Đặt lịch khám bệnh</button>
+                <button class="nav-btn" id="tab-admin" data-target="admin-portal">Tra cứu &amp; Quản lý</button>
+                <a href="bt37.html" class="nav-link ext">Bài tập 37</a>
+                <a href="bt38.html" class="nav-link ext">Bài tập 38 (T4-T8 &amp; K4-K8)</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <h1>Hệ thống Đặt lịch Khám bệnh ClinicCare</h1>
+                <p>Đặt lịch khám nhanh chóng theo chuyên khoa, nhận mã lịch hẹn tức thì và dễ dàng tra cứu, quản lý trạng thái lịch khám mọi lúc, mọi nơi.</p>
+            </div>
+            <div class="student-badge">
+                <div><strong>SV thực hiện:</strong> Lâm Thành Đạt</div>
+                <div><strong>MSSV:</strong> 241A010561</div>
+                <div><strong>Đề thi:</strong> EG01 - Lập trình Web (02/12/2026)</div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- GIAO DIỆN 1: CLIENT PORTAL -->
+        <section id="client-portal" class="portal-section active">
+            <div class="card">
+                <div class="section-header">
+                    <h2>Đăng ký Đặt lịch Khám bệnh (Client Portal)</h2>
+                    <p>Vui lòng điền đầy đủ thông tin bên dưới. Các trường có dấu <span class="required">*</span> là bắt buộc.</p>
+                </div>
+
+                <form id="booking-form" novalidate>
+                    <div class="booking-grid">
+                        <!-- Họ tên -->
+                        <div class="form-group">
+                            <label for="fullName">Họ và tên bệnh nhân <span class="required">*</span></label>
+                            <input type="text" id="fullName" placeholder="Ví dụ: Nguyễn Văn An" required>
+                            <span class="error-msg" id="err-fullName"></span>
+                        </div>
+
+                        <!-- Số điện thoại -->
+                        <div class="form-group">
+                            <label for="phone">Số điện thoại (10 số, bắt đầu bằng 0) <span class="required">*</span></label>
+                            <input type="tel" id="phone" placeholder="Ví dụ: 0901234567" maxlength="10" required>
+                            <span class="error-msg" id="err-phone"></span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">Email <span class="required">*</span></label>
+                            <input type="email" id="email" placeholder="Ví dụ: nguyenvanan@gmail.com" required>
+                            <span class="error-msg" id="err-email"></span>
+                        </div>
+
+                        <!-- Khoa khám -->
+                        <div class="form-group">
+                            <label for="department">Khoa khám <span class="required">*</span></label>
+                            <select id="department" required>
+                                <option value="">-- Chọn chuyên khoa --</option>
+                                <option value="Nội">Khoa Nội</option>
+                                <option value="Ngoại">Khoa Ngoại</option>
+                                <option value="Nhi">Khoa Nhi</option>
+                                <option value="Răng Hàm Mặt">Khoa Răng Hàm Mặt</option>
+                            </select>
+                            <span class="error-msg" id="err-department"></span>
+                        </div>
+
+                        <!-- Ngày khám -->
+                        <div class="form-group">
+                            <label for="visitDate">Ngày khám <span class="required">*</span></label>
+                            <input type="date" id="visitDate" required>
+                            <span class="error-msg" id="err-visitDate"></span>
+                        </div>
+
+                        <!-- Khung giờ khám -->
+                        <div class="form-group">
+                            <label>Khung giờ khám <span class="required">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-card">
+                                    <input type="radio" name="timeSlot" value="Sáng (08:00 - 11:30)" checked>
+                                    <span>Sáng (08:00 - 11:30)</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="timeSlot" value="Chiều (13:30 - 17:00)">
+                                    <span>Chiều (13:30 - 17:00)</span>
+                                </label>
+                            </div>
+                            <span class="error-msg" id="err-timeSlot"></span>
+                        </div>
+
+                        <!-- Triệu chứng bệnh -->
+                        <div class="form-group full-width">
+                            <label for="symptoms">Triệu chứng bệnh <span class="required">*</span></label>
+                            <textarea id="symptoms" rows="4" placeholder="Mô tả ngắn gọn các triệu chứng hiện tại (sốt, ho, đau răng, mệt mỏi...)" required></textarea>
+                            <span class="error-msg" id="err-symptoms"></span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn-secondary" id="reset-btn">Nhập lại</button>
+                            <button type="submit" class="btn-primary">Đặt lịch khám ngay</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- GIAO DIỆN 2: ADMIN / SEARCH PORTAL -->
+        <section id="admin-portal" class="portal-section">
+            <div class="card">
+                <div class="section-header">
+                    <h2>Tra cứu &amp; Quản lý Lịch hẹn (Admin / Search Portal)</h2>
+                    <p>Tìm kiếm theo Số điện thoại hoặc Mã lịch hẹn, cập nhật trạng thái trực tiếp và sắp xếp theo ngày khám.</p>
+                </div>
+
+                <!-- Thống kê nhanh -->
+                <div class="stats-grid">
+                    <div class="stat-card stat-total">
+                        <div class="stat-label">Tổng lịch hẹn</div>
+                        <div class="stat-value" id="stat-total">0</div>
+                    </div>
+                    <div class="stat-card stat-pending">
+                        <div class="stat-label">Chờ xác nhận</div>
+                        <div class="stat-value" id="stat-pending">0</div>
+                    </div>
+                    <div class="stat-card stat-confirmed">
+                        <div class="stat-label">Đã xác nhận</div>
+                        <div class="stat-value" id="stat-confirmed">0</div>
+                    </div>
+                    <div class="stat-card stat-cancelled">
+                        <div class="stat-label">Đã hủy</div>
+                        <div class="stat-value" id="stat-cancelled">0</div>
+                    </div>
+                </div>
+
+                <!-- Tìm kiếm & Sắp xếp -->
+                <div class="controls-bar">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Tìm theo Mã lịch hẹn (VD: CC-1234-...) hoặc Số điện thoại...">
+                    </div>
+                    <div class="sort-controls">
+                        <label for="sort-date" style="font-weight: 600; font-size: 0.9rem;">Sắp xếp ngày khám:</label>
+                        <select id="sort-date">
+                            <option value="asc">Ngày khám: Tăng dần</option>
+                            <option value="desc">Ngày khám: Giảm dần</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Bảng danh sách -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã lịch hẹn</th>
+                                <th>Họ tên</th>
+                                <th>Số điện thoại</th>
+                                <th>Khoa</th>
+                                <th>Ngày giờ khám</th>
+                                <th>Trạng thái</th>
+                                <th>Cập nhật trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointment-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Modal Thông báo Thành công -->
+    <div class="modal-overlay" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-box">
+            <div class="modal-icon">✓</div>
+            <h3 id="modal-title">Đặt lịch khám thành công!</h3>
+            <p style="color: #64748b; margin-top: 4px;">Vui lòng lưu lại mã lịch hẹn bên dưới để tra cứu:</p>
+            <div class="modal-code" id="modal-booking-code">CC-0000-02122026</div>
+            <div class="modal-details" id="modal-booking-details"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="copy-code-btn">Sao chép mã</button>
+                <button type="button" class="btn-primary" id="goto-admin-btn">Xem danh sách lịch hẹn</button>
+                <button type="button" class="btn-secondary" id="close-modal-btn">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 <strong>ClinicCare</strong> — Bài thi Kết thúc Học phần Lập trình Web | Sinh viên: <strong>Lâm Thành Đạt</strong> (MSSV: <strong>241A010561</strong>) — Đại học Văn Hiến</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

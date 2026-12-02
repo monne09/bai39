@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập T5 - Đồng hồ đếm ngược</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        .wrap { text-align: center; padding: 60px 20px; }
+        #timer { font-size: 48px; font-weight: bold; color: #e11d48; margin: 20px 0; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div style="background:#0f172a;color:#fff;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:14px;">
+    <a href="../bt38.html" style="color:#38bdf8;text-decoration:none;font-weight:bold;">← Quay lại trang chủ Bài tập 38</a>
+    <span>Lâm Thành Đạt — MSSV: 241A010561</span>
+</div>
+    <div class="wrap">
+        <h1>Bài tập T5: Đồng hồ đếm ngược</h1>
+        <div id="timer">10</div>
+        <button onclick="startCountdown()">Bắt đầu / Đếm lại</button>
+    </div>
+    <script>
+        let timer;
+        function startCountdown() {
+            clearInterval(timer);
+            let seconds = 10;
+            document.getElementById("timer").textContent = seconds;
+            timer = setInterval(() => {
+                seconds--;
+                if (seconds <= 0) {
+                    clearInterval(timer);
+                    document.getElementById("timer").textContent = "HẾT GIỜ!";
+                } else {
+                    document.getElementById("timer").textContent = seconds;
+                }
+            }, 1000);
+        }
+        startCountdown();
+    </script>
+</body>
+</html>
